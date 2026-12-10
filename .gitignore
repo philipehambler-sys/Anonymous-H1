@@ -1,0 +1,12 @@
+bin/
+obj/
+*.user
+*.suo
+packages/
+.vs/
+.vscode/
+.idea/
+*.log
+.env*
+**/bin/
+**/obj/
