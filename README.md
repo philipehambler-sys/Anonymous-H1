@@ -41,3 +41,25 @@ Contratos explícitos antes do código: Na etapa de especificação e plano téc
 Decomposição de tarefas por camada: Ao quebrar o trabalho em tarefas ordenadas, a IA cria primeiro modelos e interfaces do domínio, depois casos de uso da aplicação, em seguida implementações de repositório na infraestrutura e, por último, os endpoints da API.
 
 Critérios de verificação e testes isolados: A especificação facilita exigir testes unitários para regras de domínio e testes de integração/mock para repositórios, impedindo que o código gerado acople lógica de negócio ao banco de dados.
+
+# Biblioteca API
+
+API REST para gerenciar livros de uma biblioteca (.NET 10, DDD simplificado, Repository Pattern).
+
+## Pré-requisitos
+- .NET 10 SDK
+
+## Executar
+dotnet build
+dotnet run --project src/Biblioteca.API
+
+A API fica em http://localhost:5207 e o contrato OpenAPI em /openapi/v1.json.
+
+## Testes
+dotnet test
+
+## Endpoints
+GET/POST /api/livros, GET/PUT/DELETE /api/livros/{id}
+
+## Observações
+Os dados ficam em memória e são perdidos ao reiniciar a aplicação.
