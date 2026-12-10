@@ -1,0 +1,123 @@
+openapi: 3.1.0
+info:
+  title: Biblioteca API
+  version: 1.0.0
+paths:
+  /api/livros:
+    get:
+      summary: Lista os livros cadastrados
+      responses:
+        "200":
+          description: Lista de livros ou lista vazia
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LivroDto"
+    post:
+      summary: Cadastra um livro
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CriarLivroDto"
+      responses:
+        "201":
+          description: Livro criado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LivroDto"
+        "400":
+          description: Dados inválidos
+        "409":
+          description: Título e autor já cadastrados
+  /api/livros/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+    get:
+      summary: Consulta um livro pelo identificador
+      responses:
+        "200":
+          description: Livro encontrado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LivroDto"
+        "404":
+          description: Livro inexistente
+    put:
+      summary: Atualiza um livro
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AtualizarLivroDto"
+      responses:
+        "204":
+          description: Livro atualizado
+        "400":
+          description: Dados inválidos
+        "404":
+          description: Livro inexistente
+        "409":
+          description: Conflito de título e autor
+    delete:
+      summary: Exclui um livro
+      responses:
+        "204":
+          description: Livro excluído
+        "404":
+          description: Livro inexistente
+components:
+  schemas:
+    CriarLivroDto:
+      type: object
+      required: [Titulo, Autor, AnoPublicacao, Disponivel]
+      properties:
+        Titulo:
+          type: string
+        Autor:
+          type: string
+        AnoPublicacao:
+          type: integer
+          format: int32
+        Disponivel:
+          type: boolean
+    AtualizarLivroDto:
+      type: object
+      required: [Titulo, Autor, AnoPublicacao, Disponivel]
+      properties:
+        Titulo:
+          type: string
+        Autor:
+          type: string
+        AnoPublicacao:
+          type: integer
+          format: int32
+        Disponivel:
+          type: boolean
+    LivroDto:
+      type: object
+      required: [Id, Titulo, Autor, AnoPublicacao, Disponivel]
+      properties:
+        Id:
+          type: integer
+          format: int32
+        Titulo:
+          type: string
+        Autor:
+          type: string
+        AnoPublicacao:
+          type: integer
+          format: int32
+        Disponivel:
+          type: boolean
